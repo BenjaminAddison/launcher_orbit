@@ -187,7 +187,9 @@ bool wifiPwdDecryptStored(const String &cipher, String &plain) {
     for (int depth = 0; depth < 3; depth++) {
         String inner;
         if (!decryptOnce(value, inner)) {
-            if (looksLikeCipher(value)) return false;
+            // The first layer can be foreign ciphertext. After a successful
+            // decrypt, a value that cannot be unwrapped again can be the password.
+            if (depth == 0 && looksLikeCipher(value)) return false;
             plain = value;
             return true;
         }
