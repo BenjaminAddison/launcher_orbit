@@ -157,6 +157,13 @@ Developer notes are in [`src/orbit/README.md`](src/orbit/README.md).
 
 ### Release notes
 
+**v2.11.0-orbit.1**
+
+* Sync with Launcher main, including improved SPI SD card compatibility, saved Wi-Fi
+  handling, and the Cardputer ADV catalog.
+* Preserve existing Orbit rotation and boot-key settings when detecting the board model.
+* Recover keypad input after a missed interrupt on the Cardputer ADV.
+
 **Orbit UI, first release** (based on Launcher 2.10.0)
 
 * New pixel-art interface for the Cardputer and Cardputer ADV (`src/orbit`), behind
