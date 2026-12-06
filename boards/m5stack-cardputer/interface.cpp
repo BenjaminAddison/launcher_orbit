@@ -138,6 +138,8 @@ void _post_setup_gpio() {
     // INT_STAT, which was resetting the sel/esc hold state one frame too early.
     attachInterruptArg(digitalPinToInterrupt(11), gpio_isr_handler, nullptr, FALLING);
     tca.enableInterrupts();
+    device_name = "M5Stack Cardputer ADV";
+    ota_tag = "cardputer-adv";
 }
 
 void InputHandler(void) {
@@ -176,7 +178,9 @@ void InputHandler(void) {
         bool keyPulse = false;
         keyStroke pendingKey;
 
-        if (kb_interrupt) {
+        // A key event can arrive while the ISR flag is being cleared.
+        // INT stays low while key events are queued.
+        if (kb_interrupt || launcherGpioRead(TCA8418_INT_PIN) == LOW) {
             // Drain the FIFO now. Processing one TCA8418 event per 200 ms made quick taps
             // pile up and replay later as delayed navigation.
             bool wokeScreen = false;
@@ -395,7 +399,7 @@ void InputHandler(void) {
 void reboot() {
     launcherConsolePrintf("%s", String("\r\n").c_str());
     launcherConsoleFlush();
-    launcherConsoleEnd();
+    // launcherConsoleEnd();
     vTaskDelay(pdMS_TO_TICKS(50));
     launcherGpioInput(1);
     launcherGpioInput(2);
